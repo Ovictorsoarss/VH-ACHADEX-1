@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VH Achadex — Promoções do Dia</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fff;
+      color: #1a1a2e;
+    }
+
+    /* ── TOP BANNER ── */
+    .top-banner {
+      background: #e63946;
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 56px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* coluna direita (desktop) agrupa texto + cta */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      max-width: 440px;
+    }
+
+    /* imagem circular */
+    .hero-image-wrapper {
+      flex-shrink: 0;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #e8eaf0;
+      border: 5px solid #fff;
+      box-shadow: 0 0 0 3px #e0e0e0, 0 8px 24px rgba(0,0,0,0.13);
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-label {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #1a1a2e;
+      margin-bottom: 28px;
+    }
+
+    .hero-title .highlight {
+      background: #1a1aff;
+      color: #fff;
+      border-radius: 10px;
+      padding: 2px 12px;
+      display: inline;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    @keyframes balanco {
+      0%,100% { transform: rotate(0deg); }
+      15%      { transform: rotate(-4deg); }
+      30%      { transform: rotate(4deg); }
+      45%      { transform: rotate(-3deg); }
+      60%      { transform: rotate(3deg); }
+      75%      { transform: rotate(-1.5deg); }
+      90%      { transform: rotate(1.5deg); }
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #25d366;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      animation: balanco 1.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .btn-primary:hover {
+      background: #1db954;
+      animation-play-state: paused;
+    }
+
+    .urgency-text {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #c0392b;
+      font-weight: 600;
+    }
+
+    /* ── PROMOÇÕES ── */
+    .promos-section {
+      background: #1a1aff;
+      padding: 56px 24px 64px;
+      text-align: center;
+    }
+
+    .promos-section h2 {
+      color: #fff;
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 36px;
+    }
+
+    .promos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 780px;
+      margin: 0 auto 40px;
+    }
+
+    .promo-card {
+      border-radius: 16px;
+      overflow: visible;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      height: 260px;
+      position: relative;
+    }
+
+    .promo-card .card-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .promo-badge {
+      position: absolute;
+      top: -14px;
+      right: -8px;
+      background: #fff;
+      border-radius: 50px;
+      padding: 6px 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      line-height: 1.2;
+      z-index: 2;
+    }
+
+    .promo-badge .badge-de {
+      font-size: 10px;
+      color: #999;
+      text-decoration: line-through;
+      display: block;
+    }
+
+    .promo-badge .badge-por {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1a1a2e;
+      display: block;
+    }
+
+    .promo-badge .badge-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #555;
+      display: block;
+    }
+
+    .promo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: #25d366;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 18px 48px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-secondary:hover { background: #1db954; transform: scale(1.03); }
+
+    /* ── BENEFÍCIOS ── */
+    .benefits {
+      padding: 56px 24px;
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .benefits h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 36px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .benefit-item {
+      background: #f4f6ff;
+      border-radius: 16px;
+      padding: 28px 16px;
+    }
+
+    .benefit-icon { font-size: 36px; margin-bottom: 12px; }
+
+    .benefit-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .benefit-item p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* ── CTA FINAL ── */
+    .final-cta {
+      background: #1a1a2e;
+      color: #fff;
+      text-align: center;
+      padding: 56px 24px;
+    }
+
+    .final-cta h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .final-cta p {
+      font-size: 15px;
+      color: #aab;
+      margin-bottom: 32px;
+    }
+
+    .final-cta .urgency-text {
+      color: #ff6b6b;
+      margin-top: 16px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      .hero {
+        flex-direction: column;
+        gap: 0;
+        padding: 28px 20px 36px;
+        text-align: center;
+      }
+
+      /* display:contents torna .hero-right transparente:
+         seus filhos viram filhos diretos do flex .hero,
+         permitindo controlar a ordem individualmente */
+      .hero-right {
+        display: contents;
+      }
+
+      .hero-text         { order: 1; }
+      .hero-image-wrapper {
+        order: 2;
+        width: 200px;
+        height: 200px;
+        margin: 20px auto;
+      }
+      .hero-cta {
+        order: 3;
+        align-items: center;
+      }
+
+      .hero-title { font-size: 24px; margin-bottom: 0; }
+
+      .promos-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BANNER -->
+  <div class="top-banner">
+    ACESSO GRATUITO POR TEMPO LIMITADO ⚠️
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <!-- imagem circular — desktop: esquerda | mobile: centro (order 2) -->
+    <div class="hero-image-wrapper">
+      <img src="https://i.imgur.com/KmWBrfw.webp" alt="Foto principal" />
+    </div>
+
+    <!-- coluna direita no desktop; vira display:contents no mobile -->
+    <div class="hero-right">
+
+      <!-- texto: mobile order 1 -->
+      <div class="hero-text">
+        <p class="hero-label">ACHADEX compre sem peso na consciência</p>
+        <h1 class="hero-title">
+          Mais de <span class="highlight">100 promoções</span><br/>
+          por dia. Para o Conforto<br/>e Economia da Família!
+        </h1>
+      </div>
+
+      <!-- botão: mobile order 3 (após a imagem) -->
+      <div class="hero-cta" style="margin-top:28px;">
+        <a href="https://chat.whatsapp.com/SEU-LINK-AQUI" class="btn-primary" target="_blank">
+          Entrar no grupo!
+        </a>
+        <p class="urgency-text">🔔 Últimas vagas disponíveis!</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROMOÇÕES -->
+  <section class="promos-section">
+    <h2>Algumas das promoções que já postamos:</h2>
+
+    <div class="promos-grid">
+      <div class="promo-card">
+        <div class="promo-badge">
+          <span class="badge-por">R$3.779</span>
+          <span class="badge-sub">NO PIX 👀</span>
+        </div>
+        <div class="card-inner"><img src="https://i.imgur.com/80IWkA3.webp" alt="Promoção 1" /></div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-badge">
+          <span class="badge-de">DE R$49,50</span>
+          <span class="badge-por">R$32,99</span>
+        </div>
+        <div class="card-inner"><img src="https://i.imgur.com/jAbBwbr.webp" alt="Promoção 2" /></div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-badge">
+          <span class="badge-de">DE R$686</span>
+          <span class="badge-por">R$391</span>
+        </div>
+        <div class="card-inner"><img src="https://i.imgur.com/T7c9s0u.webp" alt="Promoção 3" /></div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-badge">
+          <span class="badge-de">DE R$264</span>
+          <span class="badge-por">R$160</span>
+        </div>
+        <div class="card-inner"><img src="https://i.imgur.com/CqtjUPW.webp" alt="Promoção 4" /></div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-badge">
+          <span class="badge-de">DE R$207,70</span>
+          <span class="badge-por">R$112,16</span>
+        </div>
+        <div class="card-inner"><img src="https://i.imgur.com/3thNf1R.webp" alt="Promoção 5" /></div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-badge">
+          <span class="badge-por">R$1.459</span>
+          <span class="badge-sub">NO PIX 👀</span>
+        </div>
+        <div class="card-inner"><img src="https://i.imgur.com/kSdebch.webp" alt="Promoção 6" /></div>
+      </div>
+    </div>
+
+    <a href="https://chat.whatsapp.com/SEU-LINK-AQUI" class="btn-secondary" target="_blank">
+      Quero participar!
+    </a>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="benefits">
+    <h2>Por que entrar no nosso grupo?</h2>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="benefit-icon">💰</div>
+        <h3>Economize Todo Dia</h3>
+        <p>Mais de 100 promoções selecionadas diariamente para você e sua família.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">⚡</div>
+        <h3>Ofertas Relâmpago</h3>
+        <p>Seja o primeiro a saber das melhores promoções antes que acabem.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">✅</div>
+        <h3>100% Gratuito</h3>
+        <p>Sem taxas, sem assinaturas. Só economia para você!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final-cta">
+    <h2>Não fique de fora!</h2>
+    <p>Junte-se a milhares de pessoas que já economizam todo dia.</p>
+    <a href="https://chat.whatsapp.com/SEU-LINK-AQUI" class="btn-primary" target="_blank">
+      Entrar no grupo agora!
+    </a>
+    <p class="urgency-text">🔔 Vagas limitadas — garanta a sua agora!</p>
+  </section>
+
+  <footer>
+    &copy; 2026 VH Achadex. Todos os direitos reservados.
+  </footer>
+
+</body>
+</html>
